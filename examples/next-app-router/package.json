@@ -1,0 +1,17 @@
+{
+  "name": "gmleads-next-app-router-example",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gmleads/sdk": "file:../.."
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "typescript": "^5.0.0"
+  }
+}

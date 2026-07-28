@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GmLeads SDK - Browser Verification</title>
+  <style>
+    body { font-family: monospace; padding: 20px; background: #1a1a2e; color: #eee; }
+    h1 { color: #7C3AED; }
+    .pass { color: #22c55e; }
+    .fail { color: #ef4444; }
+    .info { color: #60a5fa; }
+    #log { background: #0f0f1a; padding: 16px; border-radius: 8px; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <h1>GmLeads SDK - Browser Verification</h1>
+  <div id="log"></div>
+
+  <!-- Load the IIFE bundle – assigns to window.GmLeads -->
+  <script src="dist/browser.global.js"></script>
+
+  <script>
+    const logEl = document.getElementById('log');
+    let passed = 0, failed = 0;
+
+    function log(type, msg) {
+      const div = document.createElement('div');
+      div.className = type;
+      div.textContent = msg;
+      logEl.appendChild(div);
+      if (type === 'pass') passed++;
+      if (type === 'fail') failed++;
+    }
+
+    function check(label, fn) {
+      try {
+        fn();
+        log('pass', '✅ ' + label);
+      } catch (e) {
+        log('fail', '❌ ' + label + ' — ' + e.message);
+      }
+    }
+
+    // 1. window.GmLeads exists
+    check('window.GmLeads (GmLeads global) exists', () => {
+      if (typeof GmLeads === 'undefined') throw new Error('GmLeads is not defined');
+    });
+
+    // 2. All methods exist
+    check('GmLeads.init is a function', () => {
+      if (typeof GmLeads.init !== 'function') throw new Error('init is not a function');
+    });
+    check('GmLeads.identify is a function', () => {
+      if (typeof GmLeads.identify !== 'function') throw new Error('identify is not a function');
+    });
+    check('GmLeads.track is a function', () => {
+      if (typeof GmLeads.track !== 'function') throw new Error('track is not a function');
+    });
+    check('GmLeads.on is a function', () => {
+      if (typeof GmLeads.on !== 'function') throw new Error('on is not a function');
+    });
+    check('GmLeads.off is a function', () => {
+      if (typeof GmLeads.off !== 'function') throw new Error('off is not a function');
+    });
+    check('GmLeads.destroy is a function', () => {
+      if (typeof GmLeads.destroy !== 'function') throw new Error('destroy is not a function');
+    });
+    check('GmLeads.version is a string', () => {
+      if (typeof GmLeads.version !== 'string') throw new Error('version is not a string');
+    });
+
+    // 3. Runtime execution
+    check('GmLeads.init() executes without error', () => {
+      GmLeads.init({ key: 'gml_browser_verify_test' });
+    });
+
+    check('GmLeads.track() executes without error', () => {
+      GmLeads.track('verification_event', { source: 'browser_test' });
+    });
+
+    check('GmLeads.identify() executes without error', () => {
+      GmLeads.identify({ email: 'verify@test.com', company: 'VerifyTest Inc' });
+    });
+
+    check('GmLeads.on() executes without error', () => {
+      const noop = (data) => {};
+      GmLeads.on('lead', noop);
+      GmLeads.off('lead', noop);
+    });
+
+    check('GmLeads.version matches expected value', () => {
+      if (GmLeads.version !== '2.1.0') throw new Error('Version mismatch: ' + GmLeads.version);
+    });
+
+    check('GmLeads.destroy() executes without error', () => {
+      GmLeads.destroy();
+    });
+
+    check('GmLeads.destroy() is idempotent (can be called multiple times)', () => {
+      GmLeads.destroy();
+      GmLeads.destroy();
+    });
+
+    // Summary
+    const summary = document.createElement('div');
+    summary.style.marginTop = '20px';
+    summary.style.padding = '12px';
+    summary.style.background = failed === 0 ? '#14532d' : '#7f1d1d';
+    summary.style.borderRadius = '6px';
+    summary.innerHTML = `<strong>${passed} passed, ${failed} failed</strong>`;
+    document.body.appendChild(summary);
+  </script>
+</body>
+</html>
