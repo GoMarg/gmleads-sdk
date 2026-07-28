@@ -1,6 +1,6 @@
 {
   "name": "@gomarg/sdk",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "GmLeads SDK - Identify website visitors, qualify leads, and route to Slack",
   "type": "module",
   "main": "./dist/index.cjs",

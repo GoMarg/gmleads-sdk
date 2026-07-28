@@ -21,7 +21,7 @@ GmLeads.init({
 ## Browser (HTML Script Tag)
 
 ```html
-<script src="https://gmleads.com/widget.js" data-key="<YOUR_EMBED_KEY>" async></script>
+<script src="https://gmleads-widget-production.pages.dev/widget.js" data-key="<YOUR_EMBED_KEY>" async></script>
 ```
 
 ## React Usage
@@ -97,6 +97,7 @@ Initialize the SDK with your embed key.
 GmLeads.init({
   key: string;
   accentColor?: string;
+  widgetUrl?: string;  // Override for dev/staging only
 });
 ```
 
@@ -162,7 +163,7 @@ GmLeads.destroy();
 Current SDK version.
 
 ```typescript
-console.log(GmLeads.version); // '2.1.0'
+console.log(GmLeads.version); // '2.1.1'
 ```
 
 ## Events

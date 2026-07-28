@@ -1,7 +1,12 @@
 import type { GmLeadsConfig, GmLeadsInstance } from './types';
 import { eventEmitter } from './events';
 
-const WIDGET_URL = 'https://gmleads.com/widget.js';
+// Production widget host — change this single constant when migrating to a
+// custom domain (e.g. https://cdn.gomarg.com). The pages.dev URL is the
+// live, deployed Cloudflare Pages endpoint verified to return HTTP 200.
+const DEFAULT_WIDGET_HOST = 'https://gmleads-widget-production.pages.dev';
+const DEFAULT_WIDGET_URL = `${DEFAULT_WIDGET_HOST}/widget.js`;
+
 let instance: GmLeadsInstance | null = null;
 let instanceTeardown: (() => void) | null = null;
 
@@ -49,9 +54,11 @@ export function destroy(): void {
   }
 }
 
-export const version = '2.1.0';
+export const version = '2.1.1';
 
 function createInstance(config: GmLeadsConfig): { inst: GmLeadsInstance; teardown: () => void } {
+  const widgetUrl = config.widgetUrl ?? DEFAULT_WIDGET_URL;
+
   // Internal teardown that never calls module-level destroy()
   const teardown = () => {
     if (typeof window !== 'undefined' && window.GmLeads) {
@@ -68,7 +75,7 @@ function createInstance(config: GmLeadsConfig): { inst: GmLeadsInstance; teardow
     init: (cfg: GmLeadsConfig) => {
       if (!window.GmLeads) {
         const script = document.createElement('script');
-        script.src = WIDGET_URL;
+        script.src = cfg.widgetUrl ?? widgetUrl;
         script.setAttribute('data-key', cfg.key);
         if (cfg.accentColor) script.setAttribute('data-accent-color', cfg.accentColor);
         script.async = true;

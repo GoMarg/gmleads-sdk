@@ -1,6 +1,8 @@
 export interface GmLeadsConfig {
   key: string;
   accentColor?: string;
+  /** Override the built-in production widget URL (dev/staging only). */
+  widgetUrl?: string;
 }
 
 export interface GmLeadsEvents {
