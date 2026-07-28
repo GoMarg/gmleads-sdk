@@ -1,17 +1,17 @@
-# @gmleads/sdk
+# @gomarg/sdk
 
 GmLeads SDK - Identify website visitors, qualify leads, and route to Slack.
 
 ## Installation
 
 ```bash
-npm install @gmleads/sdk
+npm install @gomarg/sdk
 ```
 
 ## Quick Start (Vanilla JS/TS)
 
 ```typescript
-import { GmLeads } from '@gmleads/sdk';
+import { GmLeads } from '@gomarg/sdk';
 
 GmLeads.init({
   key: '<YOUR_EMBED_KEY>'
@@ -30,7 +30,7 @@ If you're using React, it's best to initialize the SDK at the root of your appli
 
 ```tsx
 import { useEffect } from 'react';
-import { GmLeads } from '@gmleads/sdk';
+import { GmLeads } from '@gomarg/sdk';
 
 export function App() {
   useEffect(() => {
@@ -58,7 +58,7 @@ For Next.js App Router (`app/layout.tsx`), create a Client Component to initiali
 'use client';
 
 import { useEffect } from 'react';
-import { GmLeads } from '@gmleads/sdk';
+import { GmLeads } from '@gomarg/sdk';
 
 export function GmLeadsInitializer() {
   useEffect(() => {

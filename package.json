@@ -1,5 +1,5 @@
 {
-  "name": "@gmleads/sdk",
+  "name": "@gomarg/sdk",
   "version": "2.1.0",
   "description": "GmLeads SDK - Identify website visitors, qualify leads, and route to Slack",
   "type": "module",

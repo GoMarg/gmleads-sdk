@@ -14,7 +14,7 @@ export type {
  * GmLeads namespace object — provides a convenient dot-notation API.
  *
  * @example
- * import { GmLeads } from '@gmleads/sdk';
+ * import { GmLeads } from '@gomarg/sdk';
  * GmLeads.init({ key: 'gml_...' });
  * GmLeads.track('event');
  */

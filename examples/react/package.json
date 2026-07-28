@@ -7,7 +7,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@gmleads/sdk": "file:../.."
+    "@gomarg/sdk": "file:../.."
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

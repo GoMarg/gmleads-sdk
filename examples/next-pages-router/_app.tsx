@@ -6,8 +6,8 @@
  */
 import type { AppProps } from 'next/app';
 import { useEffect } from 'react';
-import { init, track, identify, on, off, destroy, version } from '@gmleads/sdk';
-import type { GmLeadsConfig, LeadData, VisitorData } from '@gmleads/sdk';
+import { init, track, identify, on, off, destroy, version } from '@gomarg/sdk';
+import type { GmLeadsConfig, LeadData, VisitorData } from '@gomarg/sdk';
 
 const sdkConfig: GmLeadsConfig = {
   key: 'gml_test_key_12345',

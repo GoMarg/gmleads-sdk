@@ -1,6 +1,6 @@
 /**
  * GmLeads React Example
- * Demonstrates importing and using @gmleads/sdk in a React application.
+ * Demonstrates importing and using @gomarg/sdk in a React application.
  */
 import React, { useEffect } from 'react';
 import {
@@ -11,7 +11,7 @@ import {
   off,
   destroy,
   version,
-} from '@gmleads/sdk';
+} from '@gomarg/sdk';
 import type {
   GmLeadsConfig,
   GmLeadsEvents,
@@ -19,7 +19,7 @@ import type {
   LeadData,
   VisitorData,
   ScoreData,
-} from '@gmleads/sdk';
+} from '@gomarg/sdk';
 
 // ✅ Verify all types resolve
 const config: GmLeadsConfig = {

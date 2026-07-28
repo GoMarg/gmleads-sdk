@@ -1,7 +1,7 @@
 /**
  * GmLeads SDK - TypeScript Verification
  *
- * This file imports every public API from @gmleads/sdk using the
+ * This file imports every public API from @gomarg/sdk using the
  * src files (via tsconfig paths), exercising all types end-to-end.
  *
  * Run: npx tsc --noEmit (from the gmleads-sdk/ root)

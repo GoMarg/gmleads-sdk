@@ -7,8 +7,8 @@
  * Must be 'use client' since we use useEffect.
  */
 import { useEffect } from 'react';
-import { init, track, identify, on, off, destroy, version } from '@gmleads/sdk';
-import type { GmLeadsConfig, LeadData } from '@gmleads/sdk';
+import { init, track, identify, on, off, destroy, version } from '@gomarg/sdk';
+import type { GmLeadsConfig, LeadData } from '@gomarg/sdk';
 
 const sdkConfig: GmLeadsConfig = {
   key: 'gml_test_key_12345',
