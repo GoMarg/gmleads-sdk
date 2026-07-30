@@ -101,55 +101,6 @@ GmLeads.init({
 });
 ```
 
-### `GmLeads.identify(data)`
-
-Identify the current visitor.
-
-```typescript
-GmLeads.identify({
-  email: 'john@example.com',
-  company: 'Acme Corp'
-});
-```
-
-### `GmLeads.track(event, data)`
-
-Track a custom event.
-
-```typescript
-GmLeads.track('page_view', {
-  url: '/pricing'
-});
-```
-
-### `GmLeads.on(event, callback)`
-
-Listen to events.
-
-```typescript
-GmLeads.on('lead', (data) => {
-  console.log(data.company, data.icpScore);
-});
-
-GmLeads.on('visitor', (data) => {
-  console.log(data.page, data.duration);
-});
-
-GmLeads.on('score', (data) => {
-  console.log(data.value, data.label);
-});
-```
-
-### `GmLeads.off(event, callback)`
-
-Remove an event listener.
-
-```typescript
-const handler = (data) => console.log(data);
-GmLeads.on('lead', handler);
-GmLeads.off('lead', handler);
-```
-
 ### `GmLeads.destroy()`
 
 Clean up the SDK.
@@ -163,16 +114,8 @@ GmLeads.destroy();
 Current SDK version.
 
 ```typescript
-console.log(GmLeads.version); // '2.1.1'
+console.log(GmLeads.version); // '3.0.0'
 ```
-
-## Events
-
-| Event | Description | Data |
-|-------|-------------|------|
-| `lead` | Fired when a lead is captured | `{ company, domain, icpScore, email? }` |
-| `visitor` | Fired when a visitor is identified | `{ ip?, page, duration }` |
-| `score` | Fired when intent score updates | `{ value, label }` |
 
 ## License
 

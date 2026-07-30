@@ -1,5 +1,4 @@
 import type { GmLeadsConfig, GmLeadsInstance } from './types';
-import { eventEmitter } from './events';
 
 // Production widget host — change this single constant when migrating to a
 // custom domain (e.g. https://cdn.gomarg.com). The pages.dev URL is the
@@ -22,28 +21,6 @@ export function init(config: GmLeadsConfig): void {
   instance.init(config);
 }
 
-export function identify(data: { email?: string; company?: string }): void {
-  eventEmitter.emit('identify', data);
-}
-
-export function track(event: string, data?: Record<string, unknown>): void {
-  eventEmitter.emit('track', { event, data });
-}
-
-export function on<K extends keyof import('./types').GmLeadsEvents>(
-  event: K,
-  callback: import('./types').GmLeadsEvents[K]
-): void {
-  eventEmitter.on(event, callback);
-}
-
-export function off<K extends keyof import('./types').GmLeadsEvents>(
-  event: K,
-  callback: import('./types').GmLeadsEvents[K]
-): void {
-  eventEmitter.off(event, callback);
-}
-
 export function destroy(): void {
   if (instance) {
     // Clear instance BEFORE teardown to prevent circular calls
@@ -54,7 +31,7 @@ export function destroy(): void {
   }
 }
 
-export const version = '2.1.1';
+export const version = '3.0.0';
 
 function createInstance(config: GmLeadsConfig): { inst: GmLeadsInstance; teardown: () => void } {
   const widgetUrl = config.widgetUrl ?? DEFAULT_WIDGET_URL;
@@ -84,10 +61,6 @@ function createInstance(config: GmLeadsConfig): { inst: GmLeadsInstance; teardow
         window.GmLeads.init({ key: cfg.key, accentColor: cfg.accentColor });
       }
     },
-    identify,
-    track,
-    on,
-    off,
     destroy,
     version,
   };

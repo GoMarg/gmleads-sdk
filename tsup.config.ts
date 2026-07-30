@@ -16,6 +16,6 @@ export default defineConfig({
   outDir: 'dist',
   globalName: 'GmLeads',
   banner: {
-    js: '/* GmLeads SDK v2.1.1 */',
+    js: '/* GmLeads SDK v3.0.0 */',
   },
 });

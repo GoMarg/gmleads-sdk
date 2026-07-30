@@ -1,6 +1,6 @@
-import { init, identify, track, on, off, destroy, version } from './browser';
+import { init, destroy, version } from './browser';
 
-export { init, identify, track, on, off, destroy, version } from './browser';
+export { init, destroy, version } from './browser';
 export type {
   GmLeadsConfig,
   GmLeadsEvents,
@@ -16,14 +16,9 @@ export type {
  * @example
  * import { GmLeads } from '@gomarg/sdk';
  * GmLeads.init({ key: 'gml_...' });
- * GmLeads.track('event');
  */
 export const GmLeads = {
   init,
-  identify,
-  track,
-  on,
-  off,
   destroy,
   get version() { return version; },
 } as const;

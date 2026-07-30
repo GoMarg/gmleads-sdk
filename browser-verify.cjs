@@ -50,22 +50,11 @@ function check(label, fn) {
 
 check('GmLeads global exists (IIFE result)', () => { if (typeof sdk === 'undefined' || sdk === null) throw new Error('GmLeads is undefined/null'); });
 check('GmLeads.init is a function', () => { if (typeof sdk.init !== 'function') throw new Error('Not a function'); });
-check('GmLeads.identify is a function', () => { if (typeof sdk.identify !== 'function') throw new Error('Not a function'); });
-check('GmLeads.track is a function', () => { if (typeof sdk.track !== 'function') throw new Error('Not a function'); });
-check('GmLeads.on is a function', () => { if (typeof sdk.on !== 'function') throw new Error('Not a function'); });
-check('GmLeads.off is a function', () => { if (typeof sdk.off !== 'function') throw new Error('Not a function'); });
 check('GmLeads.destroy is a function', () => { if (typeof sdk.destroy !== 'function') throw new Error('Not a function'); });
 check('GmLeads.version is a string', () => { if (typeof sdk.version !== 'string') throw new Error('Not a string'); });
 check('GmLeads.init() executes without error', () => { sdk.init({ key: 'gml_node_verify_test' }); });
-check('GmLeads.track() executes without error', () => { sdk.track('test_event', { source: 'node_test' }); });
-check('GmLeads.identify() executes without error', () => { sdk.identify({ email: 'test@verify.com', company: 'VerifyTest' }); });
-check('GmLeads.on() and off() work without error', () => {
-  const h = (d) => {};
-  sdk.on('lead', h);
-  sdk.off('lead', h);
-});
-check('GmLeads.version === "2.1.0"', () => {
-  if (sdk.version !== '2.1.0') throw new Error('Got: ' + sdk.version);
+check('GmLeads.version === "3.0.0"', () => {
+  if (sdk.version !== '3.0.0') throw new Error('Got: ' + sdk.version);
 });
 check('GmLeads.destroy() executes without error', () => { sdk.destroy(); });
 check('GmLeads.destroy() is idempotent (safe to call multiple times)', () => {
