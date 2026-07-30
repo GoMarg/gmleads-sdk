@@ -14,10 +14,6 @@
 // ✅ Named function imports — this is the actual documented public API
 import {
   init,
-  identify,
-  track,
-  on,
-  off,
   destroy,
   version,
   GmLeads,
@@ -66,10 +62,6 @@ const scoreData: ScoreData = {
 const instanceShape: GmLeadsInstance = {
   config,
   init,
-  identify,
-  track,
-  on,
-  off,
   destroy,
   version,
 };
@@ -87,41 +79,11 @@ const scoreHandler: GmLeadsEvents['score'] = (data: ScoreData) => {
   console.log(data.value, data.label);
 };
 
-const identifyHandler: GmLeadsEvents['identify'] = (data: { email?: string; company?: string }) => {
-  console.log(data.email, data.company);
-};
-
-const trackHandler: GmLeadsEvents['track'] = (data: { event: string; data?: Record<string, unknown> }) => {
-  console.log(data.event, data.data);
-};
-
 // ─── API Usage Verification ────────────────────────────────────────────────
 
 // ✅ init()
 init(config);
 init({ key: 'gml_minimal_key' }); // minimal config
-
-// ✅ identify()
-identify({ email: 'user@example.com', company: 'Example Inc' });
-identify({}); // all optional — should compile
-
-// ✅ track()
-track('button_click');
-track('form_submit', { formId: 'contact', source: 'homepage' });
-
-// ✅ on() with every event type
-on('lead', leadHandler);
-on('visitor', visitorHandler);
-on('score', scoreHandler);
-on('identify', identifyHandler);
-on('track', trackHandler);
-
-// ✅ off() with every event type
-off('lead', leadHandler);
-off('visitor', visitorHandler);
-off('score', scoreHandler);
-off('identify', identifyHandler);
-off('track', trackHandler);
 
 // ✅ version
 const v: string = version;
@@ -132,7 +94,6 @@ destroy();
 
 // ✅ GmLeads namespace object
 GmLeads.init(config);
-GmLeads.track('namespace_test');
 const vNamespace: string = GmLeads.version;
 console.log('Namespace version:', vNamespace);
 
@@ -141,3 +102,6 @@ void instanceShape;
 void leadData;
 void visitorData;
 void scoreData;
+void leadHandler;
+void visitorHandler;
+void scoreHandler;

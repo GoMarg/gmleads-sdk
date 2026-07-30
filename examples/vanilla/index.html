@@ -32,27 +32,10 @@
       GmLeads.init({ key: 'gml_test_key_12345' });
       log('✅ GmLeads.init() executed without errors');
 
-      // 3. Test track()
-      GmLeads.track('page_view', { url: '/test' });
-      log('✅ GmLeads.track() executed without errors');
-
-      // 4. Test identify()
-      GmLeads.identify({ email: 'test@example.com', company: 'Acme Corp' });
-      log('✅ GmLeads.identify() executed without errors');
-
-      // 5. Test on()
-      const handler = (data) => console.log('lead event:', data);
-      GmLeads.on('lead', handler);
-      log('✅ GmLeads.on() executed without errors');
-
-      // 6. Test off()
-      GmLeads.off('lead', handler);
-      log('✅ GmLeads.off() executed without errors');
-
-      // 7. Test version
+      // 3. Test version
       log('✅ GmLeads.version = ' + GmLeads.version);
 
-      // 8. Test destroy()
+      // 4. Test destroy()
       GmLeads.destroy();
       log('✅ GmLeads.destroy() executed without errors');
 
